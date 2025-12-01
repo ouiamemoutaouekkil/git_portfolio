@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Portfolio | Your Name</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="g1.html.css">
+    <style>
+        :root {
+            --primary: #4f8cff;
+            --secondary: #22223b;
+            --accent: #f2e9e4;
+            --bg: #f8f9fa;
+            --white: #fff;
+            --gray: #6c757d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', Arial, sans-serif; background: var(--bg); color: var(--secondary); }
+        a { color: var(--primary); text-decoration: none; }
+        h1, h2, h3 { font-weight: 700; }
+        section { padding: 60px 0; }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, #4f8cff 60%, #22223b 100%);
+            color: var(--white);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+        }
+        .hero-content {
+            z-index: 2;
+            position: relative;
+        }
+        .hero-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid var(--white);
+            object-fit: cover;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+        }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 24px; }
+        .hero .cta-btn {
+            background: var(--white);
+            color: var(--primary);
+            padding: 12px 32px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .hero .cta-btn:hover { background: var(--accent); }
+
+        /* About Me */
+        .about {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+            margin-top: -60px;
+            padding: 40px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .about-bio { flex: 2; }
+        .about-bio h2 { margin-bottom: 16px; }
+        .about-bio p { margin-bottom: 18px; color: var(--gray);}
+        .about-quote {
+            font-style: italic;
+            color: var(--primary);
+            margin-top: 12px;
+        }
+        .about-skills { flex: 1; min-width: 250px; }
+        .skill-bar {
+            margin-bottom: 18px;
+        }
+        .skill-bar label {
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .bar-bg {
+            background: #e9ecef;
+            border-radius: 8px;
+            height: 12px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 12px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--primary), #a0c4ff);
+            width: 0;
+            transition: width 1.2s cubic-bezier(.4,2,.6,1);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .project-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.15s;
+        }
+        .project-card:hover { transform: translateY(-6px) scale(1.03);}
+        .project-thumb {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #dbeafe;
+        }
+        .project-content {
+            padding: 18px 16px 20px 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-title { font-size: 1.2rem; margin-bottom: 8px; }
+        .project-desc { color: var(--gray); font-size: 0.98rem; margin-bottom: 10px;}
+        .project-stack { font-size: 0.93rem; color: var(--primary); margin-bottom: 12px;}
+        .project-btn {
+            align-self: flex-start;
+            background: var(--primary);
+            color: var(--white);
+            padding: 7px 18px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .project-btn:hover { background: #1a237e; }
+
+        /* Experience & Education */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-top: 32px;
+        }
+        .timeline-card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 20px;
+        }
+        .timeline-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e0e7ff;
+            border: 2px solid #e0e7ff;
+        }
+        .timeline-info {
+            flex: 1;
+        }
+        .timeline-title { font-size: 1.08rem; font-weight: 700;}
+        .timeline-sub { color: var(--primary); font-size: 0.97rem;}
+        .timeline-desc { color: var(--gray); font-size: 0.95rem; margin-top: 4px;}
+
+        /* Contact */
+        .contact-form {
+            background: var(--white);
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            padding: 32px 24px;
+            max-width: 480px;
+            margin: 0 auto 32px auto;
+        }
+        .contact-form h2 { margin-bottom: 18px;}
+        .form-group { margin-bottom: 16px;}
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600;}
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #dbeafe; border-radius: 6px;
+            font-size: 1rem; font-family: inherit; background: #f8fafc;
+        }
+        .form-group textarea { resize: vertical; min-height: 80px;}
+        .contact-btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 28px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .contact-btn:hover { background: #1a237e; }
+        .contact-social {
+            text-align: center;
+            margin-top: 18px;
+        }
+        .contact-social a {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.2s;
+        }
+        .contact-social a:hover { color: #1a237e; }
+        .contact-map {
+            margin: 32px auto 0 auto;
+            max-width: 480px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--accent);
+            padding: 18px 0;
+            text-align: center;
+            font-size: 0.98rem;
+            margin-top: 40px;
+        }
+        .footer-nav {
+            margin-top: 8px;
+        }
+        .footer-nav a {
+            color: var(--accent);
+            margin: 0 12px;
+            font-size: 0.98rem;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .footer-nav a:hover { opacity: 1; }
+
+        @media (max-width: 900px) {
+            .about { flex-direction: column; gap: 24px;}
+            .about-skills { min-width: 0;}
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem;}
+            .about, .contact-form { padding: 20px 10px;}
+            .timeline-card { flex-direction: column; align-items: flex-start; gap: 10px;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <img src="ocean.jpeg "alt="Avatar" class="hero-avatar">
+            <h1>Ouiame</h1>
+            <p>Software Engineer | AI Enthusiast | Problem Solver</p>
+            <a href="resume.pdf" class="cta-btn" download>Download Resume</a>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about">
+        <div class="container about">
+            <div class="about-bio">
+                <h2>About Me</h2>
+                <p>
+                    Passionate software engineer with 5+ years of experience building scalable web applications and AI-powered solutions. Skilled in JavaScript, Python, and cloud technologies. I thrive on solving complex problems and delivering impactful products.
+                </p>
+                <div class="about-quote">"Code is like humor. When you have to explain it, it’s bad."</div>
+            </div>
+            <div class="about-skills">
+                <div class="skill-bar">
+                    <label>JavaScript</label>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 90%"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <label>Python</label>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <label>React</label>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 80%"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <label>Machine Learning</label>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 75%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="Project 1" class="project-thumb">
+                    <div class="project-content">
+                        <div class="project-title">AI Chatbot</div>
+                        <div class="project-desc">A conversational AI assistant for customer support.</div>
+                        <div class="project-stack">Python, TensorFlow, Flask</div>
+                        <a href="https://github.com/yourname/aichatbot" class="project-btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="Project 2" class="project-thumb">
+                    <div class="project-content">
+                        <div class="project-title">Portfolio Website</div>
+                        <div class="project-desc">A modern, responsive portfolio to showcase my work.</div>
+                        <div class="project-stack">HTML, CSS, JavaScript</div>
+                        <a href="https://yourportfolio.com" class="project-btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Project 3" class="project-thumb">
+                    <div class="project-content">
+                        <div class="project-title">E-commerce Dashboard</div>
+                        <div class="project-desc">Analytics dashboard for online stores.</div>
+                        <div class="project-stack">React, Node.js, MongoDB</div>
+                        <a href="https://github.com/yourname/ecommerce-dashboard" class="project-btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Experience & Education</h2>
+            <div class="timeline">
+                <div class="timeline-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Googleplex-Patio-Aug-2014.JPG" alt="Google" class="timeline-logo">
+                    <div class="timeline-info">
+                        <div class="timeline-title">Software Engineer</div>
+                        <div class="timeline-sub">Google | 2021 - Present</div>
+                        <div class="timeline-desc">Developed scalable cloud solutions and led AI projects for global clients.</div>
+                    </div>
+                </div>
+                <div class="timeline-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Logo_of_the_University_of_Cambridge.svg" alt="Cambridge" class="timeline-logo">
+                    <div class="timeline-info">
+                        <div class="timeline-title">MSc in Computer Science</div>
+                        <div class="timeline-sub">University of Cambridge | 2019 - 2021</div>
+                        <div class="timeline-desc">Specialized in machine learning and data science.</div>
+                    </div>
+                </div>
+                <div class="timeline-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Logo_of_Microsoft.svg" alt="Microsoft" class="timeline-logo">
+                    <div class="timeline-info">
+                        <div class="timeline-title">Software Engineering Intern</div>
+                        <div class="timeline-sub">Microsoft | Summer 2019</div>
+                        <div class="timeline-desc">Worked on Azure cloud infrastructure and automation tools.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <form class="contact-form">
+                <h2>Contact Me</h2>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="contact-btn">Send Message</button>
+            </form>
+            <div class="contact-social">
+                <a href="https://linkedin.com/in/yourname" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/yourname" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://twitter.com/yourname" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="contact-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.9537353153169!3d-37.81627977975195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d43f1f9e3b1%3A0x5045675218ce6e0!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus"
+                    width="100%" height="200" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>© 2025 Your Name. All rights reserved.</div>
+        <div class="footer-nav">
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        // Animate skill bars on scroll
+        function animateSkillBars() {
+            document.querySelectorAll('.bar-fill').forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => { bar.style.width = width; }, 300);
+            });
+        }
+        window.addEventListener('DOMContentLoaded', animateSkillBars);
+    </script>
+</body>
+</html>
